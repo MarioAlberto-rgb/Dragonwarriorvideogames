@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DragonWarriorVideogames</title>
+  <link rel="icon" href="image/logo.ico.ico" type="image/x-icon">
+
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4e73df">
+
+  <!-- ESTILOS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="bubbles">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+<div class="container">
+
+  <!-- REGISTRO -->
+  <div id="registerCard" class="card">
+    <h2>Crear Cuenta</h2>
+
+    <input type="text" id="regNombre" placeholder="Nombre completo">
+    <input type="email" id="regEmail" placeholder="Correo electrónico">
+    <input type="password" id="regPassword" placeholder="Contraseña">
+
+    <label class="checkbox">
+      <input type="checkbox" id="regConsent">
+      Acepto el aviso de privacidad y uso de datos personales
+    </label>
+
+    <button onclick="register()">Registrarse</button>
+    <p class="link" onclick="showLogin()">¿Ya tienes cuenta? Inicia sesión</p>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginCard" class="card hidden">
+    <h2>Iniciar Sesión</h2>
+
+    <input type="email" id="loginEmail" placeholder="Correo electrónico">
+    <input type="password" id="loginPassword" placeholder="Contraseña">
+
+    <button onclick="login()">Ingresar</button>
+    <p class="link" onclick="showRegister()">Crear cuenta</p>
+    <p class="link" onclick="resetPassword()">¿Olvidaste tu contraseña?</p>
+  </div>
+
+</div>
+
+<!-- SERVICE WORKER -->
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js")
+    .then(() => console.log("Service Worker registrado"))
+    .catch(error => console.log("Error:", error));
+}
+</script>
+
+<!-- SCRIPT PRINCIPAL -->
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

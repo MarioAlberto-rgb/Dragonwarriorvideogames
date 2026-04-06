@@ -1,0 +1,121 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #4e73df, #1cc88a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden; /* 🔥 importante */
+}
+
+/* 🔥 CONTENEDOR ENCIMA DEL FONDO */
+.container {
+  width: 350px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+h2 {
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #4e73df;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2e59d9;
+}
+
+.checkbox {
+  font-size: 14px;
+}
+
+.link {
+  text-align: center;
+  color: #4e73df;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  position: absolute;
+}
+
+/* ===================== */
+/* 🫧 BURBUJAS ANIMADAS */
+/* ===================== */
+
+.bubbles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bubbles span {
+  position: absolute;
+  bottom: -150px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  animation: rise 15s linear infinite;
+}
+
+/* Variaciones */
+.bubbles span:nth-child(1) { left: 10%; width: 20px; height: 20px; animation-duration: 12s; }
+.bubbles span:nth-child(2) { left: 20%; animation-duration: 18s; }
+.bubbles span:nth-child(3) { left: 30%; width: 25px; height: 25px; animation-duration: 10s; }
+.bubbles span:nth-child(4) { left: 40%; animation-duration: 20s; }
+.bubbles span:nth-child(5) { left: 50%; width: 30px; height: 30px; animation-duration: 14s; }
+.bubbles span:nth-child(6) { left: 60%; animation-duration: 16s; }
+.bubbles span:nth-child(7) { left: 70%; width: 20px; height: 20px; animation-duration: 11s; }
+.bubbles span:nth-child(8) { left: 80%; animation-duration: 19s; }
+.bubbles span:nth-child(9) { left: 90%; width: 35px; height: 35px; animation-duration: 13s; }
+.bubbles span:nth-child(10){ left: 25%; animation-duration: 17s; }
+
+/* Animación */
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-1000px) scale(1.5);
+    opacity: 0;
+  }
+}
